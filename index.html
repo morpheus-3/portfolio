@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Explore Gaurang Sharma's AI agents, RAG systems, and full-stack applications through a scroll-driven racing portfolio.">
+<link rel="icon" type="image/png" href="assets/redline-icon.png">
+<title>Need for Portfolio | Gaurang Sharma, AI Engineer</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="race.css">
+<link rel="stylesheet" href="cinematic.css">
+<link rel="stylesheet" href="need-for-portfolio.css?v=nfp7">
+<script src="app.js?v=nfp7" defer></script>
+<script type="module" src="site-ui.js?v=nfp7"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="mode.js?v=nfp7"></script>
+</head>
+<body>
+<a class="skip-link" href="#about">Skip intro</a>
+<div id="world" aria-hidden="true"></div>
+<div id="cinema-world" aria-hidden="true" hidden></div>
+<p id="film-loading" role="status" hidden>Loading footage</p>
+<div id="boot" hidden><strong>NEED FOR PORTFOLIO</strong><span id="boot-status">GS-01</span><progress id="boot-progress" max="3" value="0"></progress></div>
+<header class="bar">
+  <a class="identity" href="./" aria-label="Gaurang Sharma. Reload the portfolio"><span class="logo" aria-hidden="true">GS</span><span><strong>Gaurang Sharma</strong><small>LV. 01 <span>AI ENGINEER</span></small></span></a>
+  <button id="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false"><span aria-hidden="true">&#9776;</span> Menu</button>
+  <nav id="main-nav" aria-label="Main navigation">
+    <a href="#garage" aria-current="page">Garage</a><a href="#projects">Missions</a><a href="#skills">Upgrades</a><a href="#experience">Career</a><a href="#playbook">Playbook</a><a href="#collection">Collection</a><a href="#contact">Contact</a><button id="settings">Settings ⚙</button>
+  </nav>
+
+</header>
+<div id="race-hud" hidden>
+  <div class="race-state"><b id="race-phase">GARAGE</b><span id="race-destination"></span></div>
+  <div class="route-meter"><svg viewBox="0 0 142 35" aria-hidden="true"><path id="hud-route" d="M4 28C12 8 24 8 37 17S54 31 68 17 87 3 107 12 122 32 137 10"/><circle id="hud-dot" cx="4" cy="28" r="4"/></svg><progress id="journey-meter" max="1" value="0" aria-label="Journey progress"></progress></div>
+  <div class="telemetry"><strong id="speed">000</strong><small>KM/H</small><span id="gear">N</span><meter id="rpm" min="0" max="8000" value="0" aria-label="Engine RPM"></meter><meter id="nitro" min="0" max="1" value="1" aria-label="Nitro"></meter></div>
+  <div class="race-controls"><button id="inspect-car" type="button" aria-pressed="false">Inspect GS-01</button><button id="drive-mode" type="button">Play mode</button><button id="camera-mode" type="button">Camera</button><button id="pause-mode" type="button">Pause</button></div>
+  <progress id="ignition-progress" max="1" value="0" aria-label="Ignition sequence progress" hidden></progress>
+  <p id="driving-help" hidden>W / &uarr; accelerate &middot; S / &darr; brake &middot; A / D steer &middot; Space drift &middot; Shift nitro &middot; C camera &middot; Esc pause</p>
+  <div id="touch-drive" hidden><button data-drive="KeyA" aria-label="Steer left">&larr;</button><button data-drive="KeyD" aria-label="Steer right">&rarr;</button><button data-drive="Space">Drift</button><button data-drive="KeyS">Brake</button><button data-drive="KeyW">Throttle</button></div>
+</div>
+<aside id="cinema-hud" aria-label="Cinematic journey" hidden>
+  <div class="cinema-location"><strong id="cinema-lap"></strong><span id="cinema-destination"></span></div>
+  <nav id="cinema-checkpoints" aria-label="Jump to a project checkpoint"></nav>
+  <div class="cinema-progress"><progress id="cinema-progress" max="100" value="0" aria-label="Grand Prix progress"></progress><output id="cinema-progress-text" aria-hidden="true">0%</output></div>
+  <div class="cinema-controls"><button id="engine-sound" type="button" hidden>Enable engine audio</button><button id="enable-videos" type="button" hidden>Play videos</button><button id="garage-play-videos" type="button" hidden>Play videos</button><button id="cinema-pause" type="button" aria-pressed="false">Pause footage</button></div>
+</aside>
+<main>
+<section class="garage" id="garage" aria-labelledby="title">
+  <div class="hero-copy">
+    <p class="hero-kicker">Gaurang Sharma <span>AI Engineer</span></p>
+    <h1 id="title"><span>Need for</span><em>Portfolio</em></h1>
+    <p class="hero-tagline">Built different. Driven by intelligence.</p>
+    <div class="hero-actions">
+      <a class="start action primary" href="#about" data-icon="play">Start engine</a>
+      <a class="action secondary" href="#about">Skip intro</a>
+    </div>
+    <div class="ignition-controls">
+      <div id="engine-rev" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+  <a class="drive" href="#about"><strong>Scroll to race</strong><span aria-hidden="true"><i></i><i></i></span></a>
+  <nav class="stages" aria-label="Journey stages">
+    <a class="stage" href="#garage" aria-current="step"><b>01</b><span><strong>The Garage</strong><small>Enter the journey</small></span></a>
+    <a class="stage" href="#about"><b>02</b><span><strong>Ignition</strong><small>Start the engine</small></span></a>
+    <a class="stage" href="#projects"><b>03</b><span><strong>Burnout</strong><small>Build momentum</small></span></a>
+    <a class="stage" href="#skills"><b>04</b><span><strong>The Race</strong><small>Push the limits</small></span></a>
+    <a class="stage" href="#experience"><b>05</b><span><strong>The Drift</strong><small>The final turn</small></span></a>
+    <a class="stage" href="#contact"><b>06</b><span><strong>Finish Line</strong><small>Contact and links</small></span></a>
+  </nav>
+</section>
+<div class="portfolio">
+  <section id="about" class="lap">
+    <p class="eyebrow">02 / Ignition</p><h2>Gaurang Sharma</h2><h3>AI Engineer &middot; Agentic AI Developer &middot; LLM Engineer &middot; Full-Stack AI Developer</h3>
+    <p class="driver-line">Built different. Driven by intelligence.</p>
+    <p>I build AI agents, LLM applications, and full-stack AI systems. My projects span LangGraph orchestration, RAG with vector databases, workflow automation, and transformer implementations in PyTorch. My background in banking operations informs how I design workflows that people can review and trust.</p>
+    <div class="links profile-actions"><a class="action primary" href="#projects">Explore projects &rarr;</a><a class="action secondary" href="assets/resume.pdf" download>Download r&eacute;sum&eacute;</a></div>
+  </section>
+  <section id="projects" class="lap"><p class="eyebrow">Project championship</p><h2>The Builder's Grand Prix</h2><p>Every lap represents a system I've engineered.</p><div class="grid" id="project-grid"></div><div id="project-bays" hidden></div></section>
+  <section id="skills" class="lap"><p class="eyebrow">03 / Performance Tuning</p><h2>Tech Upgrades</h2><div class="grid" id="skill-grid"></div><div id="tuning" hidden></div></section>
+  <section id="experience" class="lap"><p class="eyebrow">04 / Career Map</p><h2>Experience &amp; Education</h2>
+    <div class="grid" id="career-checkpoints">
+      <article><p class="eyebrow">Upflairs Pvt. Ltd. · 3 months</p><h3>Data Science Intern</h3><p>Prepared datasets, engineered features, and built and evaluated supervised machine learning models. Created visualizations and statistical reports and documented data pipelines, evaluation methods, and results.</p></article>
+      <article><p class="eyebrow">Jaipur, Rajasthan · 2026</p><h3>B.Tech in Computer Science Engineering (Artificial Intelligence)</h3><p>Poornima Institute of Engineering &amp; Technology. Coursework included machine learning, deep learning, data structures and algorithms, databases, and software engineering.</p></article>
+    </div>
+  </section>
+  <section id="playbook" class="lap">
+    <p class="eyebrow">Race strategy</p><h2>Engineering Playbook</h2>
+    <ol class="playbook-stages">
+      <li><span class="playbook-icon" aria-hidden="true">&oplus;</span><h3>Understand</h3><p>Identify who uses the system, what decision it supports, and where human review is needed.</p><small>Example: ClaimFlow distinguishes staff, managers, and finance.</small></li>
+      <li><span class="playbook-icon" aria-hidden="true">&#9671;</span><h3>Architect</h3><p>Define data boundaries, API contracts, and which steps belong to an agent, a rule, or a reviewer.</p><small>Example: AI Refund Agent separates retrieval, routing, and escalation.</small></li>
+      <li><span class="playbook-icon" aria-hidden="true">&#9638;</span><h3>Build</h3><p>Implement one complete workflow first, from input and retrieval through the interface and audit trail.</p><small>Example: Knowledge Desk carries document input through extraction, retrieval, and cited answers.</small></li>
+      <li><span class="playbook-icon" aria-hidden="true">&#10003;</span><h3>Test</h3><p>Cover expected decisions, malformed inputs, and failure paths with repeatable tests.</p><small>Example: Allo AI Operations tests recurrence and escalation scenarios.</small></li>
+      <li><span class="playbook-icon" aria-hidden="true">&uarr;</span><h3>Deploy</h3><p>Package the service and its dependencies, document configuration, and verify the deployed workflow.</p><small>Example: SAP Nexus AI uses Docker to package the application and its dependencies.</small></li>
+      <li><span class="playbook-icon" aria-hidden="true">&orarr;</span><h3>Optimize</h3><p>Use logs and observed failures to improve latency, accuracy, and the handoff to human reviewers.</p><small>Example: SAP Nexus AI records agent actions and exposes workflow diagnostics.</small></li>
+    </ol>
+  </section>
+  <section id="collection" class="lap"><p class="eyebrow">05 / Collection</p><h2>Trophy Garage</h2><div class="grid" id="collection-grid"></div><div id="exhibition" hidden></div></section>
+  <section id="contact" class="lap"><p class="eyebrow">06 / Finish Line</p><h2>Ready to build something extraordinary?</h2><p>Gaurang Sharma · AI Engineer · India</p>
+    <div class="links"><a class="action" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=gaurangsh30%40gmail.com" target="_blank" rel="noopener">gaurangsh30@gmail.com</a><a class="action" href="tel:+919351817447">+91 9351817447</a><a class="action" href="https://github.com/morpheus-3">GitHub</a><a class="action" href="https://www.linkedin.com/in/gaurang-sharma-bba163256">LinkedIn</a><a class="action" href="assets/resume.pdf" download>Download r&eacute;sum&eacute;</a><a class="action" id="replay" href="#garage">Start new race</a></div>
+  </section>
+</div>
+</main>
+<footer><a href="#garage">↑ Back to Garage</a></footer>
+<dialog id="preferences"><form method="dialog"><div class="dialog-heading"><h2>Settings</h2><button aria-label="Close settings">×</button></div><label><input type="checkbox" id="motion"> Reduce motion</label><label>Car sound volume <input type="range" id="race-volume" min="0" max="1" step="0.05" value="0.35"></label></form></dialog>
+</body>
+</html>
